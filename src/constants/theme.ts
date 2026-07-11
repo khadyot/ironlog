@@ -5,25 +5,30 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const accentLime = '#C6F135';
+const neutralNearBlack = '#0A0A0A';
+const neutralOffWhite = '#F7F7F5';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: neutralNearBlack,
+    background: neutralOffWhite,
+    tint: neutralNearBlack, // On light surface, active tab or text icon tint can be sharp black or lime
+    accent: accentLime,
+    card: '#FFFFFF',
+    icon: '#707070',
+    tabIconDefault: '#888888',
+    tabIconSelected: neutralNearBlack,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: neutralOffWhite,
+    background: neutralNearBlack,
+    tint: accentLime,
+    accent: accentLime,
+    card: '#151515',
+    icon: '#888888',
+    tabIconDefault: '#666666',
+    tabIconSelected: accentLime,
   },
 };
 
