@@ -1,0 +1,22 @@
+appId: com.ironlog.app
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    point: 50%,93%
+- tapOn: "Start an Empty Workout"
+- tapOn: "+ Add Exercise"
+- tapOn: "Bench Press"
+- tapOn: "+ Add Set"
+- tapOn: "+ Add Set"
+- takeScreenshot: 02_active_workout
+- tapOn: "Finish"
+- tapOn:
+    point: 30%,93%
+- takeScreenshot: 03_history
+- tapOn:
+    point: 70%,93%
+- takeScreenshot: 04_exercises
+- tapOn:
+    point: 90%,93%
+- takeScreenshot: 05_measure

@@ -537,7 +537,7 @@
 <div class="container">
     <nav>
         <div class="logo">Iron<span>Log</span></div>
-        <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="nav-download-btn" class="nav-cta">
+        <a href="https://github.com/khadyot/ironlog/releases/download/v1.0.2-demo/app-release.apk" id="nav-download-btn" class="nav-cta">
             <span class="dot"></span>
             Download APK
         </a>
@@ -555,7 +555,7 @@
             <h1>The workout log<br>that's <strong>actually<br><em>yours.</em></strong></h1>
             <p class="hero-sub">No account. No subscription. No cloud. Every set you log stays on your phone — exportable anytime, readable by anyone, controlled by no one but you.</p>
             <div class="hero-actions">
-                <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="hero-download-btn" class="btn btn-dark">
+                <a href="https://github.com/khadyot/ironlog/releases/download/v1.0.2-demo/app-release.apk" id="hero-download-btn" class="btn btn-dark">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Download for Android
                 </a>
@@ -729,6 +729,47 @@
     </div>
 </div>
 
+<!-- ─── EXERCISES & PROGRESSION ─── -->
+<div class="container">
+    <section class="how-section" style="border-bottom: 1px solid var(--border);">
+        <div class="how-grid">
+            <div class="how-text">
+                <span class="section-label">Library & Progression</span>
+                <h2>Clean exercise catalog.<br><strong>Transparent progression curves.</strong></h2>
+                <p>Filter by equipment or target muscle groups without sorting through paid add-ons. When you check your progression on any lift, you see exact weight over time — calculated directly from your local SQLite logs.</p>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">01</div>
+                        <div class="step-content">
+                            <h4>Local SQLite query speed.</h4>
+                            <p>Instant search across the exercise library with zero network latency. Custom exercises are saved right to your device database.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">02</div>
+                        <div class="step-content">
+                            <h4>Direct volume & weight charting.</h4>
+                            <p>Tap any exercise to inspect its historical curve. Track peak weight and total volume trends across every workout you've ever completed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="how-visual" style="gap: 24px; display: flex;">
+                <div class="how-phone" style="width: 220px;">
+                    <div class="how-phone-screen">
+                        <img src="screenshots/04_exercises.png" alt="Exercise library" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'476\' viewBox=\'0 0 220 476\'%3E%3Crect width=\'220\' height=\'476\' fill=\'%23F7F7F5\'/%3E%3Ctext x=\'16\' y=\'60\' font-family=\'sans-serif\' font-size=\'20\' font-weight=\'900\' fill=\'%230A0A0A\'%3EExercises%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+                <div class="how-phone" style="width: 220px; margin-top: 30px;">
+                    <div class="how-phone-screen">
+                        <img src="screenshots/05_measure.png" alt="Progression chart" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'476\' viewBox=\'0 0 220 476\'%3E%3Crect width=\'220\' height=\'476\' fill=\'%23F7F7F5\'/%3E%3Ctext x=\'16\' y=\'60\' font-family=\'sans-serif\' font-size=\'20\' font-weight=\'900\' fill=\'%230A0A0A\'%3EMeasure%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
 <!-- ─── HOW IT WORKS ─── -->
 <div class="container">
     <section class="how-section">
@@ -764,8 +805,8 @@
             <div class="how-visual">
                 <div class="how-phone">
                     <div class="how-phone-screen">
-                        <img src="screenshots/04_exercises.png" alt="Exercise library"
-                            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'260\' height=\'564\' viewBox=\'0 0 260 564\'%3E%3Crect width=\'260\' height=\'564\' fill=\'%23F7F7F5\'/%3E%3Ctext x=\'16\' y=\'70\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'900\' fill=\'%230A0A0A\'%3EExercises%3C/text%3E%3Crect x=\'12\' y=\'88\' width=\'236\' height=\'38\' rx=\'12\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'26\' y=\'112\' font-family=\'sans-serif\' font-size=\'13\' fill=\'%23999\'%3ESearch exercises...%3C/text%3E%3Crect x=\'12\' y=\'140\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'166\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3EBench Press%3C/text%3E%3Ctext x=\'24\' y=\'183\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EChest · Barbell%3C/text%3E%3Crect x=\'12\' y=\'208\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'234\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3ESquat%3C/text%3E%3Ctext x=\'24\' y=\'251\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3ELegs · Barbell%3C/text%3E%3Crect x=\'12\' y=\'276\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'302\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3EDeadlift%3C/text%3E%3Ctext x=\'24\' y=\'319\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EBack · Barbell%3C/text%3E%3C/svg%3E'">
+                        <img src="screenshots/01_dashboard.png" alt="Dashboard overview"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'260\' height=\'564\' viewBox=\'0 0 260 564\'%3E%3Crect width=\'260\' height=\'564\' fill=\'%230A0A0A\'/%3E%3Ctext x=\'16\' y=\'70\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'900\' fill=\'white\'%3EDashboard%3C/text%3E%3C/svg%3E'">
                     </div>
                 </div>
             </div>
@@ -779,9 +820,9 @@
         <h2>Own your<br><strong>training data.</strong></h2>
         <p>Download the APK, install, and log your first set. No form, no email, no wait.</p>
         <div class="cta-actions">
-            <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="cta-download-btn" class="btn btn-accent">
+            <a href="https://github.com/khadyot/ironlog/releases/download/v1.0.2-demo/app-release.apk" id="cta-download-btn" class="btn btn-accent">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download APK — v1.0.0-demo
+                Download APK — v1.0.2-demo
             </a>
             <a href="https://github.com/khadyot/ironlog" id="cta-github-btn" class="btn btn-outline" style="color: #F7F7F5; border-color: #333;">
                 View source on GitHub

@@ -3,6 +3,7 @@ import { exercises, workoutExercises } from '@/src/db/schema';
 import { eq, like, sql } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
@@ -33,6 +34,7 @@ export default function ExercisePicker() {
 
     return (
         <View style={{ flex: 1, backgroundColor: '#0A0A0A', paddingTop: 20, paddingHorizontal: 20 }}>
+            <StatusBar style="light" backgroundColor="#0A0A0A" />
             {/* Header Bar */}
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                 <View>

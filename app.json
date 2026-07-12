@@ -23,6 +23,11 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.ironlog.app"
     },
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#F7F7F5",
+      "translucent": false
+    },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
@@ -46,6 +51,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0c0cb7e8-443f-4d45-8251-ad43a43e321b"
+      }
+    },
+    "owner": "khadyot1"
   }
 }

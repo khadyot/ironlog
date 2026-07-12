@@ -5,6 +5,7 @@ import RestTimer, { RestTimerRef } from '@/src/components/RestTimer';
 import { eq, sql } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
@@ -40,6 +41,7 @@ export default function ActiveWorkoutScreen() {
     if (!activeWorkoutId) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0A0A0A' }}>
+                <StatusBar style="light" backgroundColor="#0A0A0A" />
                 <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '600' }}>Starting Session...</Text>
             </View>
         );
@@ -90,6 +92,7 @@ function WorkoutRunner({ workoutId }: { workoutId: number }) {
 
     return (
         <View style={{ flex: 1, backgroundColor: '#0A0A0A', paddingTop: 48 }}>
+            <StatusBar style="light" backgroundColor="#0A0A0A" />
             {/* Header Bar */}
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: '#1E1E1E' }}>
                 <View>
