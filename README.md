@@ -1,50 +1,38 @@
-# Welcome to your Expo app 👋
+# IronLog
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A local-first workout tracking app for Android. No account, no subscription, no cloud.
 
-## Get started
+## What it does
 
-1. Install dependencies
+IronLog is a set-logging app. You open it, pick an exercise, and log weight and reps. The rest timer starts automatically when you complete a set. Previous session weights are prefilled so you don't retype from scratch. Volume is tracked per session and shown on the dashboard as a weekly total against your rolling average.
 
-   ```bash
-   npm install
-   ```
+The exercise library covers common lifts with filtering by muscle group. Workouts are stored in a local SQLite database. You can export everything to CSV from the profile screen in one tap — the file goes straight to your phone's share sheet.
 
-2. Start the app
+## Download
 
-   ```bash
-   npx expo start
-   ```
+**[Download IronLog v1.0.2-demo APK](https://github.com/khadyot/ironlog/releases/download/v1.0.2-demo/app-release.apk)**
 
-In the output, you'll find options to open the app in a
+Requires Android. Side-load by enabling "Install from unknown sources" in your device settings.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech stack
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- React Native with Expo Router
+- Drizzle ORM + expo-sqlite (local SQLite, no remote DB)
+- NativeWind for styling
 
-## Get a fresh project
-
-When you're ready, run:
+## Run locally
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Scan the QR code with Expo Go, or press `a` to open on an Android emulator. For a release build, use `eas build` with the included `eas.json`.
 
-## Learn more
+## Privacy
 
-To learn more about developing your project with Expo, look at the following resources:
+All data is stored locally in a SQLite database on your device. Nothing is transmitted to any server. No analytics, no crash reporting, no third-party SDKs that make network requests. Deleting the app removes all data. No account is required at any point.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## License
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
