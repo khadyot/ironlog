@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronLog — The workout log that's actually yours.</title>
+    <meta name="description" content="IronLog is a local-first workout tracking app. No account. No subscription. No cloud. Your training data lives on your phone and nowhere else.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F7F5;
+            --card: #FFFFFF;
+            --dark: #0A0A0A;
+            --dark-card: #151515;
+            --dark-card-2: #1E1E1E;
+            --accent: #C6F135;
+            --accent-dim: rgba(198, 241, 53, 0.12);
+            --text-primary: #0A0A0A;
+            --text-secondary: #525252;
+            --text-muted: #A3A3A3;
+            --text-light: #F7F7F5;
+            --border: #E5E5E3;
+            --border-dark: #262626;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── LAYOUT ─── */
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+        /* ─── NAV ─── */
+        nav {
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            color: var(--text-primary);
+        }
+        .logo span { color: var(--accent); background: var(--dark); padding: 2px 7px; border-radius: 6px; }
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--dark);
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 99px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .nav-cta:hover { transform: translateY(-1px); opacity: 0.88; }
+        .nav-cta .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+        /* ─── HERO ─── */
+        .hero {
+            padding: 80px 0 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 99px;
+            margin-bottom: 28px;
+        }
+        .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+        .hero h1 strong { font-weight: 900; }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--text-secondary);
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 99px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-dark { background: var(--dark); color: #fff; }
+        .btn-dark:hover { opacity: 0.88; }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border); }
+        .btn-outline:hover { border-color: #999; }
+        .btn-accent { background: var(--accent); color: var(--dark); }
+        .btn-accent:hover { opacity: 0.9; }
+        .btn svg { flex-shrink: 0; }
+
+        /* ─── HERO VISUAL ─── */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-phone-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-phone-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -30px;
+            border-radius: 60px;
+            background: radial-gradient(ellipse at center, rgba(198, 241, 53, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .phone-shell {
+            position: relative;
+            z-index: 1;
+            width: 290px;
+            background: var(--dark);
+            border-radius: 46px;
+            padding: 11px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.22), 0 0 0 1px rgba(255,255,255,0.06);
+        }
+        .phone-screen {
+            border-radius: 36px;
+            overflow: hidden;
+            background: #111;
+            aspect-ratio: 9/19.5;
+            position: relative;
+        }
+        .phone-screen img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .phone-notch {
+            position: absolute;
+            top: 11px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: var(--dark);
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        /* Floating stat card */
+        .floating-stat {
+            position: absolute;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 14px 18px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            min-width: 140px;
+            z-index: 20;
+        }
+        .floating-stat.top-right { top: 60px; right: -60px; }
+        .floating-stat.bottom-left { bottom: 80px; left: -60px; }
+        .floating-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+        .floating-stat-value { font-size: 26px; font-weight: 900; letter-spacing: -0.04em; color: var(--text-primary); }
+        .floating-stat-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+        /* ─── TRUST BAR ─── */
+        .trust-bar {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+            overflow: hidden;
+        }
+        .trust-bar-inner {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .trust-item-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .trust-item-icon svg { width: 12px; height: 12px; }
+
+        /* ─── SECTION LABEL ─── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        /* ─── FEATURES GRID ─── */
+        .features-section { padding: 100px 0; }
+        .features-header { text-align: center; max-width: 600px; margin: 0 auto 64px; }
+        .features-header h2 {
+            font-size: 46px;
+            font-weight: 300;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .features-header h2 strong { font-weight: 900; }
+        .features-header p { font-size: 17px; color: var(--text-secondary); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .feature-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+        .feature-card.accent-card {
+            background: var(--dark);
+            border-color: var(--border-dark);
+        }
+        .feature-card.wide { grid-column: span 2; }
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        .accent-card .feature-icon { background: var(--dark-card-2); border-color: var(--border-dark); }
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .accent-card h3 { color: var(--text-light); }
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+        .accent-card p { color: var(--text-muted); }
+        .feature-tag {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--accent);
+            color: var(--dark);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 99px;
+        }
+
+        /* ─── DARK SHOWCASE ─── */
+        .dark-section {
+            background: var(--dark);
+            border-radius: 40px;
+            padding: 100px 0;
+            margin: 0 0 100px;
+        }
+        .dark-section-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        .dark-text h2 {
+            font-size: 44px;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+        .dark-text h2 strong { font-weight: 900; }
+        .dark-text p {
+            font-size: 17px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 16px;
+            color: #CCCCCC;
+            font-weight: 500;
+        }
+        .check-list li::before {
+            content: '';
+            display: inline-flex;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-top: 2px;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='%230A0A0A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px;
+        }
+        .dark-phones {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .dark-phone {
+            width: 200px;
+            background: var(--dark-card);
+            border-radius: 38px;
+            padding: 10px;
+            box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+            flex-shrink: 0;
+        }
+        .dark-phone:last-child { margin-bottom: 40px; }
+        .dark-phone-screen {
+            border-radius: 29px;
+            overflow: hidden;
+            background: #111;
+            aspect-ratio: 9/19.5;
+        }
+        .dark-phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ─── HOW IT WORKS ─── */
+        .how-section { padding: 100px 0; }
+        .how-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .how-text h2 {
+            font-size: 44px;
+            font-weight: 300;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .how-text h2 strong { font-weight: 900; }
+        .how-text p { font-size: 17px; color: var(--text-secondary); margin-bottom: 40px; }
+        .steps { display: flex; flex-direction: column; gap: 0; }
+        .step {
+            display: flex;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            padding-top: 3px;
+            flex-shrink: 0;
+            width: 28px;
+        }
+        .step-content h4 { font-size: 17px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+        .step-content p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+        .how-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .how-phone {
+            width: 260px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 44px;
+            padding: 10px;
+            box-shadow: 0 24px 56px rgba(0,0,0,0.1);
+        }
+        .how-phone-screen {
+            border-radius: 35px;
+            overflow: hidden;
+            background: var(--bg);
+            aspect-ratio: 9/19.5;
+        }
+        .how-phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ─── CTA SECTION ─── */
+        .cta-section {
+            background: var(--dark);
+            border-radius: 40px;
+            padding: 80px;
+            margin: 0 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: 50%;
+            transform: translateX(-50%);
+            width: 400px; height: 300px;
+            background: radial-gradient(ellipse, rgba(198, 241, 53, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            font-size: 52px;
+            font-weight: 300;
+            color: var(--text-light);
+            letter-spacing: -0.04em;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .cta-section h2 strong { font-weight: 900; }
+        .cta-section p { font-size: 17px; color: var(--text-muted); margin-bottom: 40px; position: relative; }
+        .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        footer .logo { font-size: 18px; }
+        footer p { font-size: 14px; color: var(--text-muted); }
+        footer a { color: var(--text-muted); text-decoration: none; }
+        footer a:hover { color: var(--text-primary); }
+        .footer-links { display: flex; gap: 24px; align-items: center; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 42px; }
+            .hero-sub { max-width: 100%; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { margin-top: 20px; }
+            .floating-stat.top-right { top: 20px; right: -20px; }
+            .floating-stat.bottom-left { bottom: 30px; left: -20px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card.wide { grid-column: span 1; }
+            .dark-section-inner { grid-template-columns: 1fr; padding: 0 28px; }
+            .dark-phones { flex-direction: row; }
+            .how-grid { grid-template-columns: 1fr; }
+            .how-visual { display: none; }
+            .cta-section { padding: 60px 28px; }
+            .cta-section h2 { font-size: 36px; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">Iron<span>Log</span></div>
+        <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="nav-download-btn" class="nav-cta">
+            <span class="dot"></span>
+            Download APK
+        </a>
+    </nav>
+</div>
+
+<!-- ─── HERO ─── -->
+<div class="container">
+    <section class="hero">
+        <div class="hero-text">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Local-first · No account · Free forever
+            </div>
+            <h1>The workout log<br>that's <strong>actually<br><em>yours.</em></strong></h1>
+            <p class="hero-sub">No account. No subscription. No cloud. Every set you log stays on your phone — exportable anytime, readable by anyone, controlled by no one but you.</p>
+            <div class="hero-actions">
+                <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="hero-download-btn" class="btn btn-dark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download for Android
+                </a>
+                <a href="https://github.com/khadyot/ironlog" id="hero-github-btn" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+                    View on GitHub
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-phone-wrap">
+                <div class="phone-shell">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <img
+                            src="screenshots/01_dashboard.png"
+                            alt="IronLog Dashboard"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'290\' height=\'630\' viewBox=\'0 0 290 630\'%3E%3Crect width=\'290\' height=\'630\' fill=\'%230A0A0A\'/%3E%3Crect x=\'20\' y=\'60\' width=\'250\' height=\'140\' rx=\'20\' fill=\'%23151515\'/%3E%3Ccircle cx=\'145\' cy=\'130\' r=\'45\' stroke=\'%23C6F135\' stroke-width=\'6\' fill=\'none\' stroke-dasharray=\'200 283\'/%3E%3Ctext x=\'145\' y=\'118\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'28\' font-weight=\'900\' fill=\'white\'%3E71%3C/text%3E%3Ctext x=\'145\' y=\'140\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23666\'%3E% of goal%3C/text%3E%3Crect x=\'20\' y=\'220\' width=\'115\' height=\'80\' rx=\'16\' fill=\'%23151515\'/%3E%3Crect x=\'155\' y=\'220\' width=\'115\' height=\'80\' rx=\'16\' fill=\'%23151515\'/%3E%3Ctext x=\'78\' y=\'256\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'22\' font-weight=\'900\' fill=\'white\'%3E4%3C/text%3E%3Ctext x=\'78\' y=\'274\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'10\' fill=\'%23666\'%3EWORKOUTS%3C/text%3E%3Ctext x=\'213\' y=\'256\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'22\' font-weight=\'900\' fill=\'white\'%3E12.4k%3C/text%3E%3Ctext x=\'213\' y=\'274\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'10\' fill=\'%23666\'%3EVOLUME KG%3C/text%3E%3C/svg%3E'"
+                        >
+                    </div>
+                </div>
+                <div class="floating-stat top-right">
+                    <div class="floating-stat-label">This Week</div>
+                    <div class="floating-stat-value">12.4k<span style="font-size:14px;font-weight:500;color:#A3A3A3"> kg</span></div>
+                    <div class="floating-stat-sub">↑ 8% vs last week</div>
+                </div>
+                <div class="floating-stat bottom-left">
+                    <div class="floating-stat-label">Streak</div>
+                    <div class="floating-stat-value">4<span style="font-size:14px;font-weight:500;color:#A3A3A3"> days</span></div>
+                    <div class="floating-stat-sub">Personal best</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ─── TRUST BAR ─── -->
+<div class="trust-bar">
+    <div class="container">
+        <div class="trust-bar-inner">
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1l1 2.5L10 4l-2 2 .5 3L6 7.5 3.5 9 4 6 2 4l3-.5z"/></svg>
+                </div>
+                No account required
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="8" height="6" rx="1.5"/><path d="M4 4V3a2 2 0 014 0v1"/></svg>
+                </div>
+                100% offline
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><path d="M2 6l2.5 2.5L10 3"/></svg>
+                </div>
+                Free, open source
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v4l2.5 1.5"/><circle cx="6" cy="6" r="4.5"/></svg>
+                </div>
+                No subscription ever
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><path d="M2 8.5l3-3 2 2 3-4"/></svg>
+                </div>
+                CSV export anytime
+            </div>
+            <!-- repeat for scroll visual weight -->
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1l1 2.5L10 4l-2 2 .5 3L6 7.5 3.5 9 4 6 2 4l3-.5z"/></svg>
+                </div>
+                No account required
+            </div>
+            <div class="trust-item">
+                <div class="trust-item-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="8" height="6" rx="1.5"/><path d="M4 4V3a2 2 0 014 0v1"/></svg>
+                </div>
+                100% offline
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<div class="container">
+    <section class="features-section">
+        <div class="features-header">
+            <span class="section-label">Why IronLog</span>
+            <h2>Built for the gym floor,<br><strong>not a SaaS dashboard.</strong></h2>
+            <p>The workout apps you've tried are designed to monetize your data. IronLog is designed to get out of the way.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card accent-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6F135" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Your data, your device.</h3>
+                <p>Everything lives in a local SQLite database. Delete the app and your data goes with you — not to some server you didn't ask to use.</p>
+                <span class="feature-tag">Zero cloud</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>One-tap set logging.</h3>
+                <p>Last session's weight and reps are already filled in. Check off a set and the rest timer starts automatically.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <h3>Full CSV export.</h3>
+                <p>One button. Every workout, every set, every rep — ready to open in a spreadsheet or import anywhere.</p>
+            </div>
+
+            <div class="feature-card wide">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <h3>Real volume tracking — not vanity metrics.</h3>
+                <p>The dashboard shows your weekly training volume vs. your own rolling average. A number that actually tells you if you're progressing, not a streak counter designed to keep you addicted.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <h3>Works with zero signal.</h3>
+                <p>Airplane mode, dead gym wifi, doesn't matter. Nothing in this app was built to need a connection.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ─── DARK SHOWCASE ─── -->
+<div class="dark-section">
+    <div class="dark-section-inner">
+        <div class="dark-text">
+            <span class="section-label" style="color: #555;">In Session</span>
+            <h2>Mid-set focus.<br><strong>Not mid-set UX friction.</strong></h2>
+            <p>The active workout screen goes full dark. Big numbers. No nav clutter. The only thing on screen is the data you need to track your lift.</p>
+            <ul class="check-list">
+                <li>Last session's weight/reps prefilled — no typing from scratch</li>
+                <li>Rest timer auto-starts when you complete a set</li>
+                <li>Add or delete sets inline without leaving the screen</li>
+                <li>Finish in one tap — writes the completed record and exits</li>
+            </ul>
+        </div>
+        <div class="dark-phones">
+            <div class="dark-phone">
+                <div class="dark-phone-screen">
+                    <img src="screenshots/02_active_workout.png" alt="Active workout screen"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'434\' viewBox=\'0 0 200 434\'%3E%3Crect width=\'200\' height=\'434\' fill=\'%230A0A0A\'/%3E%3Crect x=\'10\' y=\'60\' width=\'180\' height=\'100\' rx=\'14\' fill=\'%23151515\'/%3E%3Ctext x=\'24\' y=\'90\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'900\' fill=\'white\'%3EBench Press%3C/text%3E%3Crect x=\'20\' y=\'105\' width=\'55\' height=\'32\' rx=\'8\' fill=\'%230A0A0A\' stroke=\'%23333\' stroke-width=\'1\'/%3E%3Ctext x=\'47\' y=\'126\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'15\' font-weight=\'900\' fill=\'white\'%3E80%3C/text%3E%3Crect x=\'85\' y=\'105\' width=\'55\' height=\'32\' rx=\'8\' fill=\'%230A0A0A\' stroke=\'%23333\' stroke-width=\'1\'/%3E%3Ctext x=\'112\' y=\'126\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'15\' font-weight=\'900\' fill=\'white\'%3E8%3C/text%3E%3Crect x=\'150\' y=\'105\' width=\'32\' height=\'32\' rx=\'8\' fill=\'%23C6F135\'/%3E%3Crect x=\'10\' y=\'175\' width=\'180\' height=\'100\' rx=\'14\' fill=\'%23151515\'/%3E%3Ctext x=\'24\' y=\'205\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'900\' fill=\'white\'%3ESquat%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+            <div class="dark-phone">
+                <div class="dark-phone-screen">
+                    <img src="screenshots/03_history.png" alt="Workout history"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'434\' viewBox=\'0 0 200 434\'%3E%3Crect width=\'200\' height=\'434\' fill=\'%23F7F7F5\'/%3E%3Ctext x=\'16\' y=\'64\' font-family=\'sans-serif\' font-size=\'22\' font-weight=\'900\' fill=\'%230A0A0A\'%3EHistory%3C/text%3E%3Crect x=\'12\' y=\'80\' width=\'176\' height=\'75\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\' stroke-width=\'1\'/%3E%3Ctext x=\'24\' y=\'108\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'800\' fill=\'%230A0A0A\'%3EPush Day%3C/text%3E%3Ctext x=\'24\' y=\'126\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EJul 10 · 45 min%3C/text%3E%3Crect x=\'24\' y=\'138\' width=\'56\' height=\'7\' rx=\'4\' fill=\'%23C6F135\'/%3E%3Crect x=\'12\' y=\'165\' width=\'176\' height=\'75\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\' stroke-width=\'1\'/%3E%3Ctext x=\'24\' y=\'193\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'800\' fill=\'%230A0A0A\'%3ELeg Day%3C/text%3E%3Ctext x=\'24\' y=\'211\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EJul 8 · 52 min%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── HOW IT WORKS ─── -->
+<div class="container">
+    <section class="how-section">
+        <div class="how-grid">
+            <div class="how-text">
+                <span class="section-label">How it works</span>
+                <h2>Three steps.<br><strong>No nonsense.</strong></h2>
+                <p>No onboarding flow. No permissions prompt. No rate limit. Open the app and start training.</p>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">01</div>
+                        <div class="step-content">
+                            <h4>Pick a routine or start fresh.</h4>
+                            <p>Tap "Start an Empty Workout" or choose from your preset routines. The session opens instantly with your exercises pre-loaded.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">02</div>
+                        <div class="step-content">
+                            <h4>Log sets, check off reps.</h4>
+                            <p>Last session's weight and reps are already filled in. Adjust if needed, check off the set, and rest while the timer runs.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">03</div>
+                        <div class="step-content">
+                            <h4>Finish. Data saved. Done.</h4>
+                            <p>Hit Finish. The workout is saved locally. Your dashboard updates with the new volume. You own the record.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="how-visual">
+                <div class="how-phone">
+                    <div class="how-phone-screen">
+                        <img src="screenshots/04_exercises.png" alt="Exercise library"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'260\' height=\'564\' viewBox=\'0 0 260 564\'%3E%3Crect width=\'260\' height=\'564\' fill=\'%23F7F7F5\'/%3E%3Ctext x=\'16\' y=\'70\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'900\' fill=\'%230A0A0A\'%3EExercises%3C/text%3E%3Crect x=\'12\' y=\'88\' width=\'236\' height=\'38\' rx=\'12\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'26\' y=\'112\' font-family=\'sans-serif\' font-size=\'13\' fill=\'%23999\'%3ESearch exercises...%3C/text%3E%3Crect x=\'12\' y=\'140\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'166\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3EBench Press%3C/text%3E%3Ctext x=\'24\' y=\'183\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EChest · Barbell%3C/text%3E%3Crect x=\'12\' y=\'208\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'234\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3ESquat%3C/text%3E%3Ctext x=\'24\' y=\'251\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3ELegs · Barbell%3C/text%3E%3Crect x=\'12\' y=\'276\' width=\'236\' height=\'56\' rx=\'14\' fill=\'white\' stroke=\'%23E5E5E3\'/%3E%3Ctext x=\'24\' y=\'302\' font-family=\'sans-serif\' font-size=\'14\' font-weight=\'800\' fill=\'%230A0A0A\'%3EDeadlift%3C/text%3E%3Ctext x=\'24\' y=\'319\' font-family=\'sans-serif\' font-size=\'11\' fill=\'%23999\'%3EBack · Barbell%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ─── CTA ─── -->
+<div class="container">
+    <div class="cta-section">
+        <h2>Own your<br><strong>training data.</strong></h2>
+        <p>Download the APK, install, and log your first set. No form, no email, no wait.</p>
+        <div class="cta-actions">
+            <a href="https://github.com/khadyot/ironlog/releases/tag/v1.0.0-demo" id="cta-download-btn" class="btn btn-accent">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download APK — v1.0.0-demo
+            </a>
+            <a href="https://github.com/khadyot/ironlog" id="cta-github-btn" class="btn btn-outline" style="color: #F7F7F5; border-color: #333;">
+                View source on GitHub
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<div class="container">
+    <footer>
+        <div class="logo">Iron<span>Log</span></div>
+        <p>Built with focus. &copy; 2026 IronLog.</p>
+        <div class="footer-links">
+            <a href="https://github.com/khadyot/ironlog">GitHub</a>
+            <a href="https://github.com/khadyot/ironlog/releases">Releases</a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
