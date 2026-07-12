@@ -188,17 +188,6 @@
             object-fit: cover;
             display: block;
         }
-        .phone-notch {
-            position: absolute;
-            top: 11px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 30px;
-            background: var(--dark);
-            border-radius: 0 0 20px 20px;
-            z-index: 10;
-        }
 
         /* Floating stat card */
         .floating-stat {
@@ -569,7 +558,6 @@
         <div class="hero-visual">
             <div class="hero-phone-wrap">
                 <div class="phone-shell">
-                    <div class="phone-notch"></div>
                     <div class="phone-screen">
                         <img
                             src="screenshots/01_dashboard.png"
@@ -580,13 +568,13 @@
                 </div>
                 <div class="floating-stat top-right">
                     <div class="floating-stat-label">This Week</div>
-                    <div class="floating-stat-value">12.4k<span style="font-size:14px;font-weight:500;color:#A3A3A3"> kg</span></div>
-                    <div class="floating-stat-sub">↑ 8% vs last week</div>
+                    <div class="floating-stat-value">26.9k<span style="font-size:14px;font-weight:500;color:#A3A3A3"> kg</span></div>
+                    <div class="floating-stat-sub">vs 24.6k target · 110%</div>
                 </div>
                 <div class="floating-stat bottom-left">
-                    <div class="floating-stat-label">Streak</div>
-                    <div class="floating-stat-value">4<span style="font-size:14px;font-weight:500;color:#A3A3A3"> days</span></div>
-                    <div class="floating-stat-sub">Personal best</div>
+                    <div class="floating-stat-label">Workouts</div>
+                    <div class="floating-stat-value">24<span style="font-size:14px;font-weight:500;color:#A3A3A3"> sessions</span></div>
+                    <div class="floating-stat-sub">All-time logged</div>
                 </div>
             </div>
         </div>
@@ -627,19 +615,6 @@
                 </div>
                 CSV export anytime
             </div>
-            <!-- repeat for scroll visual weight -->
-            <div class="trust-item">
-                <div class="trust-item-icon">
-                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1l1 2.5L10 4l-2 2 .5 3L6 7.5 3.5 9 4 6 2 4l3-.5z"/></svg>
-                </div>
-                No account required
-            </div>
-            <div class="trust-item">
-                <div class="trust-item-icon">
-                    <svg viewBox="0 0 12 12" fill="none" stroke="#C6F135" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="4" width="8" height="6" rx="1.5"/><path d="M4 4V3a2 2 0 014 0v1"/></svg>
-                </div>
-                100% offline
-            </div>
         </div>
     </div>
 </div>
@@ -649,7 +624,7 @@
     <section class="features-section">
         <div class="features-header">
             <span class="section-label">Why IronLog</span>
-            <h2>Built for the gym floor,<br><strong>not a SaaS dashboard.</strong></h2>
+            <h2>Built for the gym floor.<br><strong>Fast, offline set tracking.</strong></h2>
             <p>The workout apps you've tried are designed to monetize your data. IronLog is designed to get out of the way.</p>
         </div>
 
