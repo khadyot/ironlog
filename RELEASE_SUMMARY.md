@@ -2,7 +2,7 @@
 
 ## Live URLs
 
-- **Landing page:** https://marketing-eta-ashy.vercel.app (also: https://ironlog-app-ochre.vercel.app)
+- **Landing page:** https://ironlog-app-ochre.vercel.app
 - **GitHub repo:** https://github.com/khadyot/ironlog
 - **APK download:** https://github.com/khadyot/ironlog/releases/download/v1.0.2-demo/app-release.apk
 
